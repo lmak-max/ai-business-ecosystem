@@ -1,0 +1,42 @@
+# uv workspace for all Python code: shared platform libraries in python/ and
+# each product's API in apps/. Run `uv sync` at the repository root.
+[tool.uv.workspace]
+members = ["python/*", "apps/*-api"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "pytest-asyncio>=0.25",
+  "httpx2",
+  "ruff>=0.8",
+  "mypy>=1.13",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "ASYNC", "RUF"]
+ignore = ["S101"]  # assert is fine in tests
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S105", "S106"]  # test-only fake passwords and tokens
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = ["python/platform_core/src", "apps/venturelab-api/src"]
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["psycopg_pool.*"]
+ignore_missing_imports = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["python/platform_core/tests", "apps/venturelab-api/tests"]
+addopts = "--import-mode=importlib"
+markers = ["db: needs a migrated database (see conftest.py)"]

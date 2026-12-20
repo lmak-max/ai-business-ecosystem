@@ -1,0 +1,3 @@
+-- Local development seed data. Runs after migrations on `supabase db reset`.
+-- Intentionally empty: create accounts through the app's sign-up so the
+-- sign-up trigger builds each user's workspace.

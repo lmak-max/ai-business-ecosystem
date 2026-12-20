@@ -1,0 +1,24 @@
+# Render Blueprint. Not active until the repository is connected in Render.
+# The API runs in Frankfurt, next to the Supabase project (eu-central-1).
+services:
+  - type: web
+    name: venturelab-api-dev
+    runtime: python
+    region: frankfurt
+    plan: starter
+    rootDir: .
+    buildCommand: pip install uv && uv sync --locked --no-dev --package venturelab-api
+    startCommand: uv run --no-dev --package venturelab-api uvicorn venturelab_api.main:create_app --factory --host 0.0.0.0 --port $PORT --proxy-headers
+    healthCheckPath: /health/ready
+    autoDeploy: false
+    envVars:
+      - key: APP_ENV
+        value: development
+      - key: PYTHON_VERSION
+        value: "3.13"
+      - key: SUPABASE_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
