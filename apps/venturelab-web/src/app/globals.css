@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Shared components live outside this app; let Tailwind see their classes. */
+@source "../../../../packages/ui/src";
+
+/*
+ * VentureLab theme: deep navy and charcoal, electric blue accent,
+ * white and soft-grey type. Token names are the contract in @abe/ui.
+ */
+@theme {
+  --color-canvas: #0a0f1c;
+  --color-surface: #101829;
+  --color-surface-raised: #16213a;
+  --color-border: #22304d;
+  --color-fg: #f2f5fb;
+  --color-fg-muted: #a9b4c8;
+  --color-fg-subtle: #75839c;
+  --color-accent: #3b82f6;
+  --color-accent-hover: #5b9bff;
+  --color-accent-fg: #ffffff;
+  --color-danger: #f0616d;
+  --color-danger-fg: #ffffff;
+  --color-success: #34c79a;
+  --color-warning: #f2b544;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-fg);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-accent) 40%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

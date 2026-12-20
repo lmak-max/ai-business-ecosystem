@@ -1,6 +1,6 @@
 # 0004: APIs query Postgres as the signed-in user through a no-privilege role
 
-Date: 2026-12-20. Status: proposed, awaiting product-owner review.
+Date: 2026-12-20. Status: accepted by the product owner (merged with the foundation pull request).
 
 ## Decision
 
