@@ -50,3 +50,29 @@ jobs:
       - run: uv sync --locked
       - name: Python tests, including database tests
         run: uv run pytest -ra
+
+  web:
+    name: Web app lint, types, tests and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: pnpm
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.13"
+      - run: pnpm install --frozen-lockfile
+      - run: uv sync --locked
+      - name: Generated API types match the API
+        run: |
+          scripts/generate-api-types.sh
+          git diff --exit-code -- apps/venturelab-web/src/lib/api/schema.d.ts \
+            || { echo "::error::API types are stale. Run scripts/generate-api-types.sh and commit."; exit 1; }
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Build
+        run: pnpm --filter venturelab-web build

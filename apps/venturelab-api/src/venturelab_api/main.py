@@ -13,7 +13,7 @@ from platform_core.errors import install_error_handlers
 from platform_core.observability import configure_logging, install_request_logging
 from platform_core.settings import Environment
 
-from venturelab_api.routes import health, me
+from venturelab_api.routes import dashboard, health, me, tasks, ventures
 from venturelab_api.settings import Settings, get_settings
 
 SERVICE_NAME = "venturelab-api"
@@ -68,5 +68,6 @@ def create_app(
         )
 
     app.include_router(health.router)
-    app.include_router(me.router, prefix="/v1")
+    for module in (me, dashboard, ventures, tasks):
+        app.include_router(module.router, prefix="/v1")
     return app

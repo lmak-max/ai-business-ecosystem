@@ -87,6 +87,16 @@ def install_error_handlers(app: FastAPI) -> None:
             status_code=status.HTTP_403_FORBIDDEN,
         )
 
+    # Constraint violations mean the input broke a rule the API did not catch first.
+    @app.exception_handler(psycopg.errors.IntegrityError)
+    async def _db_invalid(request: Request, exc: Exception) -> JSONResponse:
+        sqlstate = getattr(exc, "sqlstate", None)
+        logger.info("database rejected input", extra={"sqlstate": sqlstate})
+        return JSONResponse(
+            _body(request, "invalid_input", "Some of the information is not valid"),
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+        )
+
     @app.exception_handler(Exception)
     async def _unexpected(request: Request, exc: Exception) -> JSONResponse:
         logger.exception("unhandled error")

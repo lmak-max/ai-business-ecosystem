@@ -17,14 +17,16 @@ The full assessment, approved on 2026-12-20, is in the project's
 | VentureLab data | `venturelab` schema, `supabase/migrations/*_venturelab_*.sql` | Milestone 1 |
 | Shared Python foundation | `python/platform_core` (settings, auth, database access, errors, logging) | Milestone 1 |
 | VentureLab API | `apps/venturelab-api` (FastAPI) | Milestone 1 |
-| VentureLab web app | `apps/venturelab-web` (Next.js) | next pull request |
-| Shared UI and auth helpers | `packages/` (TypeScript) | with the web app |
+| VentureLab web app | `apps/venturelab-web` (Next.js) | Milestone 1 |
+| Shared UI and auth helpers | `packages/ui`, `packages/supabase-auth` (TypeScript) | Milestone 1 |
 | Shared AI runtime, job queue, usage tracking | `python/platform_ai` | Milestone 3 |
 
 ## Request flow
 
-1. The browser signs in with Supabase Auth and receives an access token.
-2. The web app calls the product API with that token.
+1. The browser signs in with Supabase Auth. The session is kept in cookies.
+2. The web app's server reads the session and calls the product API with the
+   user's access token. The browser never calls the API directly
+   ([decision 0007](decisions/0007-web-app-talks-to-api-from-the-server.md)).
 3. The API verifies the token and runs each query as that user
    ([security model](security-model.md)).
 4. Postgres grants and Row Level Security decide what the user can read or change.

@@ -19,4 +19,6 @@ Product owner: Lawrence. He reviews each milestone before the next starts.
   report lists what works, what was tested, limitations and next steps.
 
 Commands: `uv sync`, `supabase start`, `supabase test db`,
-`scripts/test-python.sh`, `uv run ruff check .`, `uv run mypy python/platform_core/src apps/venturelab-api/src`.
+`scripts/test-python.sh`, `uv run ruff check .`, `uv run mypy python/platform_core/src apps/venturelab-api/src`,
+`pnpm install`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm --filter venturelab-web build`,
+`scripts/generate-api-types.sh` (after changing API models).
